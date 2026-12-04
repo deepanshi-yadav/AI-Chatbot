@@ -520,21 +520,26 @@ export default function Home() {
   }
 
   return (
-    <main className="flex h-screen overflow-hidden bg-gray-50">
-      {/* Mobile sidebar overlay */}
+    <main className="relative flex h-[100dvh] overflow-hidden bg-gray-50">
+      {/* Mobile sidebar backdrop */}
       {isSidebarOpen && (
         <button
+          type="button"
           onClick={() => setIsSidebarOpen(false)}
           aria-label="Close sidebar"
-          className="fixed inset-0 z-40 bg-black/50 md:hidden"
+          className="fixed inset-0 z-[60] bg-black md:hidden"
         />
       )}
 
       {/* Sidebar */}
       <div
-        className={`${
-          isSidebarOpen ? "fixed inset-y-0 left-0 z-50" : "hidden"
-        } md:relative md:block`}
+        className={`
+          fixed inset-y-0 left-0 z-[70] h-[100dvh] w-72 max-w-[85vw]
+          transition-transform duration-200
+          ${isSidebarOpen ? "translate-x-0" : "-translate-x-full"}
+          md:relative md:z-auto md:h-screen md:w-64 md:max-w-none
+          md:translate-x-0
+        `}
       >
         <Sidebar
           onSelect={(bot) => {
