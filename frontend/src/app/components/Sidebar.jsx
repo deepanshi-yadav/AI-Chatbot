@@ -1,6 +1,4 @@
 
-"use client";
-
 import { useState, useSyncExternalStore, useMemo } from "react";
 
 const chatbots = ["General AI", "Health AI", "Study AI", "Career AI"];
@@ -76,15 +74,20 @@ export default function Sidebar({
   }
 
   return (
-    <aside className="flex h-screen w-64 shrink-0 flex-col bg-gray-900 p-5 text-white">
-      <h2 className="mb-5 text-xl font-bold">AI Chatbot</h2>
+    <aside className="flex h-full min-h-0 w-full min-w-0 flex-col overflow-hidden bg-gray-900 p-5 text-white">
 
+      {/* Header */}
+      <h2 className="mb-5 shrink-0 text-xl font-bold">
+        AI Chatbot
+      </h2>
+
+      {/* Search */}
       <button
         onClick={() => {
           setSearchOpen(!searchOpen);
           setSearchTerm("");
         }}
-        className="mb-2 w-full rounded-lg p-3 text-left hover:bg-gray-700"
+        className="mb-2 w-full shrink-0 rounded-lg p-3 text-left hover:bg-gray-700"
       >
         🔍 Search chats
       </button>
@@ -95,18 +98,22 @@ export default function Sidebar({
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
           placeholder="Search your chats..."
-          className="mb-3 w-full rounded-lg border border-gray-600 bg-gray-800 p-3 text-sm text-white outline-none"
+          className="mb-3 w-full shrink-0 rounded-lg border border-gray-600 bg-gray-800 p-3 text-sm text-white outline-none"
         />
       )}
 
+      {/* New Chat */}
       <button
         onClick={onNewChat}
-        className="mb-4 w-full rounded-lg bg-gray-700 p-3 text-left hover:bg-gray-600"
+        className="mb-4 w-full shrink-0 rounded-lg bg-gray-700 p-3 text-left hover:bg-gray-600"
       >
         + New Chat
       </button>
 
-      <h3 className="mb-2 text-sm text-gray-400">AI Assistants</h3>
+      {/* AI Assistants */}
+      <h3 className="mb-2 shrink-0 text-sm text-gray-400">
+        AI Assistants
+      </h3>
 
       <div className="shrink-0">
         {chatbots.map((bot) => (
@@ -120,15 +127,18 @@ export default function Sidebar({
         ))}
       </div>
 
-      <div className="mt-4 flex min-h-[200px] flex-1 flex-col border-t border-gray-700 pt-4">
-        <h3 className="mb-3 shrink-0 text-sm text-gray-400">
+      {/* Chat History */}
+      <div className="mt-3 flex min-h-0 flex-1 flex-col overflow-hidden border-t border-gray-700 pt-3">
+        <h3 className="mb-2 shrink-0 text-sm text-gray-400">
           Chat History
         </h3>
 
-        <div className="min-h-0 flex-1 space-y-2 overflow-y-auto pr-1">
+        <div className="min-h-0 flex-1 space-y-1.5 overflow-y-auto overscroll-contain pr-1">
           {!filteredConversations.length ? (
             <p className="p-2 text-sm text-gray-500">
-              {searchTerm ? "No matching chats found" : "No conversations yet"}
+              {searchTerm
+                ? "No matching chats found"
+                : "No conversations yet"}
             </p>
           ) : (
             filteredConversations.map((chat) => (
@@ -151,6 +161,7 @@ export default function Sidebar({
                       }
                       className="w-full rounded bg-gray-600 p-2 text-sm text-white outline-none"
                     />
+
                     <div className="mt-2 flex gap-2">
                       <button
                         onClick={() => saveRename(chat._id)}
@@ -158,6 +169,7 @@ export default function Sidebar({
                       >
                         Save
                       </button>
+
                       <button
                         onClick={() => setEditingId("")}
                         className="text-xs text-gray-400"
@@ -170,11 +182,12 @@ export default function Sidebar({
                   <div className="flex items-center">
                     <button
                       onClick={() => onOpenConversation(chat)}
-                      className="min-w-0 flex-1 p-3 text-left text-sm"
+                      className="min-w-0 flex-1 p-2.5 text-left text-sm"
                     >
                       <p className="truncate font-medium">
                         {chat.title || "New Chat"}
                       </p>
+
                       <p className="mt-1 text-xs text-gray-400">
                         {chat.chatbot}
                       </p>
@@ -199,6 +212,7 @@ export default function Sidebar({
                     >
                       Rename
                     </button>
+
                     <button
                       onClick={() => {
                         setMenuId("");
@@ -216,21 +230,27 @@ export default function Sidebar({
         </div>
       </div>
 
+      {/* User Profile and Logout */}
       <div className="mt-3 shrink-0 border-t border-gray-700 pt-3">
-        <div className="flex items-center gap-3 rounded-lg p-2">
+        <div className="flex min-w-0 items-center gap-3 rounded-lg p-2">
           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blue-600 text-lg font-bold">
             {initial}
           </div>
+
           <div className="min-w-0 flex-1">
-            <p className="truncate text-sm font-semibold">{userName}</p>
+            <p className="truncate text-sm font-semibold">
+              {userName}
+            </p>
+
             <p className="truncate text-xs text-gray-400">
               {userEmail || "Logged in"}
             </p>
           </div>
+
           <button
             onClick={logout}
             title="Logout"
-            className="rounded-lg p-2 text-gray-400 hover:bg-gray-700 hover:text-white"
+            className="shrink-0 rounded-lg p-2 text-gray-400 hover:bg-gray-700 hover:text-white"
           >
             ↪
           </button>
