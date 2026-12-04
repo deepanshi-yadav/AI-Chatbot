@@ -35,4 +35,4 @@ npm install
 cd frontend
 npm install
 npm run dev
-Never upload .env files or API secrets to GitHub.
+
